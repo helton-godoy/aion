@@ -72,6 +72,7 @@ class AIONInitializer {
   }
 
   async isInitialized() {
+    // Non-blocking asynchronous I/O check using fs-extra pathExists
     const [pkgExists, moduleExists] = await Promise.all([
       fs.pathExists(path.join(this.aionPath, 'package.json')),
       fs.pathExists(path.join(this.aionPath, 'src/modules/aion'))
